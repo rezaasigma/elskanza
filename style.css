@@ -1,0 +1,590 @@
+:root {
+    --primary-color: #6f42c1; /* Darker purple */
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --info-color: #17a2b8;
+    --warning-color: #ffc107;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --bg-light: #e9ecef; /* Light gray background */
+    --text-dark: #343a40;
+    --text-light: #fff;
+
+    --gradient-primary: linear-gradient(45deg, #6f42c1, #8a2be2); /* Purple to violet */
+    --gradient-secondary: linear-gradient(45deg, #6c757d, #868e96);
+    --gradient-success: linear-gradient(45deg, #28a745, #20c997);
+    --gradient-dark: linear-gradient(45deg, #343a40, #495057);
+    --gradient-info: linear-gradient(45deg, #17a2b8, #20c997);
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Menggunakan font yang lebih modern */
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    padding-top: 75px; /* Adjust for fixed navbar */
+    line-height: 1.6;
+}
+
+/* Import Poppins font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+.navbar {
+    background: var(--gradient-dark) !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,.15);
+    padding: 0.75rem 1rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.75rem; /* Sedikit lebih besar */
+    color: var(--text-light) !important;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05); /* Efek membesar saat hover */
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.85) !important; /* Lebih terang */
+    font-weight: 400;
+    margin-left: 10px;
+    margin-right: 10px;
+    padding: 0.5rem 1rem;
+    border-radius: 0.3rem;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--text-light) !important;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px); /* Efek naik sedikit saat hover */
+}
+
+.container {
+    max-width: 1200px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.card {
+    border: none;
+    border-radius: 1rem; /* Sudut lebih membulat */
+    box-shadow: 0 8px 25px rgba(0,0,0,.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    overflow: hidden; /* Memastikan konten tidak keluar dari border-radius */
+}
+
+.card:hover {
+    transform: translateY(-8px); /* Efek angkat lebih tinggi */
+    box-shadow: 0 12px 30px rgba(0,0,0,.15);
+}
+
+.card-header {
+    background: var(--gradient-primary); /* Gradient pada header card */
+    color: var(--text-light);
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    font-weight: 600;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.2rem;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,.25);
+    opacity: 0.95;
+}
+
+.btn-success {
+    background: var(--gradient-success);
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,.25);
+    opacity: 0.95;
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background: var(--gradient-primary);
+    color: var(--text-light);
+    box-shadow: 0 3px 8px rgba(0,0,0,.15);
+    transform: translateY(-2px);
+}
+
+.form-control {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.25); /* Warna shadow sesuai primary */
+}
+
+.form-select {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.25);
+}
+
+.alert {
+    border-radius: 0.75rem;
+    font-weight: 500;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes text-focus-in {
+    0% {
+      -webkit-filter: blur(12px);
+              filter: blur(12px);
+      opacity: 0;
+    }
+    100% {
+      -webkit-filter: blur(0px);
+              filter: blur(0px);
+      opacity: 1;
+    }
+}
+
+.animated-text {
+    animation: text-focus-in 1s cubic-bezier(0.550, 0.085, 0.680, 0.530) both;
+}
+
+/* Specific styles for login/register forms */
+.auth-card {
+    max-width: 480px; /* Sedikit lebih lebar */
+    margin: 60px auto;
+    padding: 2.5rem;
+    border-radius: 1.25rem; /* Lebih membulat */
+}
+
+.auth-card .card-header {
+    background: var(--gradient-dark); /* Menggunakan gradient gelap */
+    font-size: 1.5rem;
+    padding: 1.5rem;
+}
+
+/* Class cards on dashboard */
+
+.card-class {
+
+    height: 100%; /* Ensure cards in a row have same height */
+
+}
+
+
+
+.card-class .card-body {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    padding: 1.5rem;
+
+}
+
+
+
+.card-class .card-title {
+
+    font-size: 1.35rem;
+
+    margin-bottom: 0.75rem;
+
+    color: var(--primary-color);
+
+}
+
+
+
+.card-class .card-text {
+
+    flex-grow: 1;
+
+    font-size: 0.95rem;
+
+}
+
+
+
+/* Assignment cards */
+
+
+
+.assignment-card {
+
+
+
+    border: 1px solid #e0e0e0;
+
+
+
+    border-radius: 0.75rem;
+
+
+
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+
+
+
+    background-color: var(--light-color);
+
+
+
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+
+
+}
+
+
+
+
+
+
+
+.assignment-card.border-warning {
+
+
+
+    border-color: var(--warning-color) !important;
+
+
+
+}
+
+
+
+
+
+
+
+.assignment-card:hover {
+
+
+
+    transform: translateY(-3px);
+
+
+
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+
+
+
+}
+
+
+
+.assignment-card .card-body {
+
+    padding: 1.5rem;
+
+}
+
+
+
+/* Submission cards */
+
+.submission-card {
+
+    border: 1px solid #e0e0e0;
+
+    border-radius: 0.75rem;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+
+    background-color: var(--light-color);
+
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+}
+
+
+
+.submission-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+
+}
+
+
+
+.submission-card .card-body {
+
+    padding: 1.5rem;
+
+}
+
+
+
+/* General Announcement cards */
+
+.general-announcement-card {
+
+    border: 1px solid #e0e0e0;
+
+    border-radius: 0.75rem;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+
+    margin-bottom: 1.5rem;
+
+    background-color: var(--light-color);
+
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+}
+
+
+
+.general-announcement-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+
+}
+
+
+
+.general-announcement-card .card-body {
+
+    padding: 1.5rem;
+
+}
+
+
+
+.general-announcement-card .blockquote-footer {
+
+    font-size: 0.85rem;
+
+    color: var(--secondary-color);
+
+}
+
+
+
+/* Class show page posts */
+
+.post-card {
+
+    border: 1px solid #e0e0e0;
+
+    border-radius: 0.75rem;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+
+    margin-bottom: 1.5rem;
+
+    background-color: var(--light-color);
+
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+}
+
+
+
+.post-card:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+
+}
+
+
+
+.post-card .card-body {
+
+    padding: 1.5rem;
+
+}
+
+
+
+.post-card .blockquote-footer {
+
+    font-size: 0.85rem;
+
+    color: var(--secondary-color);
+
+}
+
+
+
+/* Hero section */
+
+.hero-section {
+
+    background: var(--gradient-primary);
+
+    color: var(--text-light);
+
+    padding: 70px 0; /* Padding lebih besar */
+
+    margin-bottom: 50px;
+
+    border-radius: 1rem;
+
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+
+}
+
+
+
+.hero-section h1 {
+
+    color: var(--text-light);
+
+    font-size: 3.5rem; /* Ukuran font lebih besar */
+
+    margin-bottom: 1rem;
+
+    font-weight: 700;
+
+}
+
+
+
+.hero-section p {
+
+    font-size: 1.35rem;
+
+    opacity: 0.95;
+
+}
+
+
+
+/* Section headings */
+
+h2 {
+
+    font-size: 2rem;
+
+    font-weight: 700;
+
+    color: var(--primary-color);
+
+    margin-bottom: 1.5rem;
+
+    position: relative;
+
+    padding-bottom: 0.5rem;
+
+}
+
+
+
+h2::after {
+
+    content: '';
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: 0;
+
+    width: 60px;
+
+    height: 4px;
+
+    background: var(--gradient-primary);
+
+    border-radius: 2px;
+
+}
+
+
+
+/* Article & Contact cards */
+
+.article-card .card-title, .contact-card .card-title {
+
+    color: var(--primary-color);
+
+}
+
+
+
+.article-card .btn, .contact-card .btn {
+
+    font-size: 0.9rem;
+
+    padding: 0.5rem 1rem;
+
+}
+
+
+
+.contact-card p {
+
+    margin-bottom: 0.5rem;
+
+}
+
+
+
+.contact-card i {
+
+    color: var(--primary-color);
+
+}
